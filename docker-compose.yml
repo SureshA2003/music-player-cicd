@@ -1,0 +1,68 @@
+version: "3.9"
+
+services:
+  # ── MySQL Database ────────────────────────────────────────────────────────────
+  db:
+    image: mysql:8.0
+    container_name: music_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpass}
+      MYSQL_DATABASE: music_app
+      MYSQL_USER: ${MYSQL_USER:-music_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-music_pass}
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database/music_app.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "3306:3306"
+    networks:
+      - music_net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── Node.js Backend ───────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend
+    container_name: music_backend
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_USER: ${MYSQL_USER:-music_user}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-music_pass}
+      DB_NAME: music_app
+      PORT: 3000
+      NODE_ENV: production
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - music_net
+
+  # ── Nginx Frontend ────────────────────────────────────────────────────────────
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.frontend
+    container_name: music_frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - music_net
+
+volumes:
+  db_data:
+
+networks:
+  music_net:
+    driver: bridge

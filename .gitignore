@@ -1,0 +1,10 @@
+node_modules/
+coverage/
+.env
+.env.*
+*.mp3
+*.log
+dist/
+build/
+.DS_Store
+trivy-*.json

@@ -1,0 +1,83 @@
+body{
+  
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url('assets/images/images/back.jpg');
+    background-size: cover; /* Adjust the image size to cover the container */
+ /* Center the image horizontally and vertically */
+    
+}
+img{
+    border: 2px solid rgb(255, 255, 255);
+     box-shadow: 0px 4px 10px wheat; 
+    border-radius:20px ;
+    display: block;
+    text-align: center;
+    width: 300px;
+    height: 300px;
+}
+h1{
+    text-align: center;
+    color: rgb(139, 171, 57);
+    font-family: fantasy;
+}
+p{
+    text-align: center;
+    color: aliceblue;
+    font-family:'Courier New', Courier, monospace;
+}
+.button{
+    display: flex ;
+    justify-content: center;
+   
+  
+   
+}
+#play{
+    width: 100px;
+    height: 50px;
+    margin: 10px;
+    border: 2px solid rgb(250, 3, 3);
+    box-shadow: 0px 4px 10px rgb(228, 160, 33); 
+    border-radius: 10px;
+    background-image: url('assets/images/images/play.jpg');
+    background-size:contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
+#play.pau{
+    background-image: url('assets/images/images/pause.jpg');
+}
+
+#next{
+    width: 50px;
+    height: 50px;
+  margin: 10px;
+  border: 2px solid rgb(250, 3, 3);
+    box-shadow: 0px 4px 10px rgb(228, 160, 33); 
+  border-radius: 10px;
+  background-image: url('assets/images/images/next.jpg');
+    background-size:contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    cursor: pointer;
+ 
+
+}
+#prev{
+    width: 50px;
+    height: 50px;
+    margin: 10px;
+    border: 2px solid rgb(250, 3, 3);
+    box-shadow: 0px 4px 10px rgb(228, 160, 33); 
+    border-radius: 10px;
+    background-image: url('assets/images/images/prev.jpg');
+    background-size:contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    cursor: pointer;
+
+   
+}
